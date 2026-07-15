@@ -1,4 +1,4 @@
-# Alphanumeric CNPJ Value Object
+# CNPJ Value Object
 
 A lightweight, zero-dependency TypeScript library representing the Brazilian CNPJ (company tax ID). It fully supports both the classic **numeric CNPJ** (14 digits) and the new **alphanumeric CNPJ** format (12 alphanumeric characters + 2 numeric digits).
 
