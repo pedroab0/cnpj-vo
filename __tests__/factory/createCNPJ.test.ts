@@ -144,12 +144,22 @@ describe('CNPJ Factory - CNPJ.create()', () => {
   })
 
   describe('Immutability', () => {
-    it('should not allow modification of internal state', () => {
+    it('should enforce strict runtime immutability', () => {
       const cnpj = createCNPJ('11222333000181')
 
-      const value1 = cnpj.getValue()
-      const value2 = cnpj.getValue()
-      expect(value1).toEqual(value2)
+      expect(Object.isFrozen(cnpj)).toBe(true)
+
+      // @ts-expect-error - mutation is caught by TypeScript compile-time checks
+      expect(() => { cnpj.value = 'mutated' }).toThrow(TypeError)
+
+      // @ts-expect-error - deletion is caught by TypeScript compile-time checks
+      expect(() => { delete cnpj.valid }).toThrow(TypeError)
+
+      expect(() => { (cnpj as any).newProp = 'extension' }).toThrow(TypeError)
+
+      expect(() => { (cnpj as any).getValue = () => 'hijacked' }).toThrow(TypeError)
+
+      expect(cnpj.getValue()).toBe('11222333000181')
     })
   })
 })

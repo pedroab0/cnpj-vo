@@ -26,7 +26,7 @@ export function createCNPJObject(
   type: CNPJType,
   valid: boolean
 ): CNPJValueObject {
-  return {
+  const cnpj: CNPJValueObject = {
     [CNPJ_BRAND]: true as const,
     value,
     type,
@@ -65,4 +65,5 @@ export function createCNPJObject(
       return value;
     }
   }
+  return Object.freeze(cnpj)
 }
