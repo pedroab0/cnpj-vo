@@ -4,15 +4,27 @@
   "author": "Pedro Barbosa",
   "license": "MIT",
   "description": "Brazilian CNPJ Value Object supporting numeric and alphanumeric formats.",
-  "main": "cnpj/index.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
   "bin": {
     "cnpj-vo": "./bin/cli.js"
   },
   "files": [
+    "dist",
     "cnpj",
     "bin"
   ],
   "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
     "test": "jest",
     "benchmark": "ts-node benchmarks/index.ts"
   },
@@ -25,6 +37,7 @@
     "jest": "^29.7.0",
     "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
+    "tsup": "^8.5.1",
     "typescript": "^5.4.3"
   }
 }
