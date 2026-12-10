@@ -62,6 +62,36 @@ npm run benchmark
 
 ---
 
+## 📥 Installation
+
+### Option A — npm package
+```bash
+npm install cnpj-vo
+# optional, only for the Zod schema (cnpj-vo/zod):
+npm install zod
+```
+Subpath exports: `cnpj-vo` (VO), `cnpj-vo/utils` (string helpers only), `cnpj-vo/zod` (schema; `zod` is an optional peer dependency).
+
+### Option B — copy the source (shadcn-style)
+```bash
+npx cnpj-vo add                  # interactive picker (in a terminal)
+npx cnpj-vo add utils            # constants + format/isFormatted/maskInput/normalize
+npx cnpj-vo add core             # types + factories (also adds utils)
+npx cnpj-vo add zod              # schemas.ts (also adds core + utils)
+npx cnpj-vo add all docs         # everything, plus the optional AGENTS.md guide
+npx cnpj-vo status [--check]     # installed modules and local changes (--check: exit 1 on divergence)
+npx cnpj-vo update               # re-sync installed modules with the package
+npx cnpj-vo list
+```
+Options: `--dir <path>` (default `src/domain/cnpj`), `--force`, `--yes`, `--dry-run`, `--diff`, `--quiet`, `--lang en|pt`, `--help`, `--version`.
+
+* Files identical to the package are left untouched; files you modified are **kept** unless `--force` is used (it asks for confirmation in a terminal; `--yes` skips it). Use `--diff` to preview the differences.
+* The generated `index.ts` is rebuilt for the installed modules and its example uses your `tsconfig.json` `paths` alias when one matches. Delete its first line (`// @generated`) to keep your own edits.
+* When `zod` is needed and missing, the CLI suggests the install command for your package manager (npm, pnpm, yarn or bun).
+* The output language follows `LANG` (`pt*` → Portuguese); override with `--lang`.
+
+---
+
 ## 🚀 Usage Guide
 
 The unified `CNPJ` entry point exports all creation factories and utility functions.
@@ -155,7 +185,7 @@ The library includes a pre-built Zod schema transformation helper `cnpjTransform
 
 ```typescript
 import { z } from 'zod'
-import { cnpjTransformSchema } from 'cnpj-vo'
+import { cnpjTransformSchema } from 'cnpj-vo/zod'
 
 const registerCompanySchema = z.object({
   name: z.string().min(3),
@@ -214,4 +244,4 @@ Unit tests are modularized to match implementation files:
 * **Why did `.getFormatted()` return an empty string `""`?**
   * Formatting operations only apply to **valid** CNPJs. If the CNPJ is invalid, it returns `""` to prevent invalid formatted data leaks in UI grids.
 * **My bundler fails when copying files directly!**
-  * If using the CLI to copy the files directly into your source folder, ensure your TypeScript configurations (`tsconfig.json`) support resolving nested paths recursively.
+  * If using `npx cnpj-vo add` to copy the files directly into your source folder, ensure your TypeScript configurations (`tsconfig.json`) support resolving nested paths recursively.

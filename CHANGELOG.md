@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-09
+
+First public release.
+
+### Added
+- Immutable, branded CNPJ Value Object (closure factories, `Symbol.for('@domain/cnpj')` brand) supporting numeric (mod-11) and alphanumeric CNPJs.
+- Factories and guards: `CNPJ.create`, `fromUnknown`, `empty`, `is`, `isValid`.
+- String utilities: `format`, `isFormatted`, `maskInput`, `normalize`.
+- Zod schema `cnpjTransformSchema` with `notRequired` support.
+- npm package with ESM/CJS builds, types and subpath exports: `cnpj-vo`, `cnpj-vo/utils`, `cnpj-vo/zod` (`zod` is an optional peer dependency).
+- shadcn-style CLI (`npx cnpj-vo`): `add`, `update`, `status [--check]`, `list`; modules `utils`, `core`, `zod` and optional `docs`; options `--dir`, `--force`, `--yes`, `--dry-run`, `--diff`, `--quiet`, `--lang`, `--help`, `--version`; interactive module picker; generated `index.ts` honoring `tsconfig` path aliases; English and Portuguese output.
+- Test suite for the Value Object and the CLI (including a manifest-sync guard).
