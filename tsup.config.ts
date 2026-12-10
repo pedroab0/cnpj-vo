@@ -1,7 +1,11 @@
 import { defineConfig } from 'tsup'
 
 export default defineConfig({
-  entry: ['cnpj/index.ts'],
+  entry: {
+    index: 'cnpj/index.ts',
+    utils: 'cnpj/utils/index.ts',
+    zod: 'cnpj/schemas.ts',
+  },
   format: ['cjs', 'esm'],
   dts: true,
   clean: true,

@@ -45,7 +45,6 @@ export const CNPJ = {
   maskInput: maskInput,
   normalize: normalize
 }
-export { cnpjTransformSchema } from "./schemas"
 export { CNPJ_TYPES } from "./constants"
 
 export type {

@@ -4,6 +4,29 @@
   "author": "Pedro Barbosa",
   "license": "MIT",
   "description": "Brazilian CNPJ Value Object supporting numeric and alphanumeric formats.",
+  "keywords": [
+    "cnpj",
+    "cnpj-alfanumerico",
+    "alphanumeric-cnpj",
+    "brazil",
+    "tax-id",
+    "value-object",
+    "ddd",
+    "validation",
+    "zod",
+    "typescript"
+  ],
+  "homepage": "https://github.com/pedroab0/cnpj-vo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pedroab0/cnpj-vo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pedroab0/cnpj-vo/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -12,6 +35,16 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
       "require": "./dist/index.cjs"
+    },
+    "./utils": {
+      "types": "./dist/utils.d.ts",
+      "import": "./dist/utils.mjs",
+      "require": "./dist/utils.cjs"
+    },
+    "./zod": {
+      "types": "./dist/zod.d.ts",
+      "import": "./dist/zod.mjs",
+      "require": "./dist/zod.cjs"
     }
   },
   "bin": {
@@ -20,16 +53,14 @@
   "files": [
     "dist",
     "cnpj",
-    "bin"
+    "bin",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "tsup",
     "prepublishOnly": "npm run build",
     "test": "jest",
     "benchmark": "ts-node benchmarks/index.ts"
-  },
-  "dependencies": {
-    "zod": "^3.23.8"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
@@ -38,6 +69,15 @@
     "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
-    "typescript": "^5.4.3"
+    "typescript": "^5.4.3",
+    "zod": "^3.23.8"
+  },
+  "peerDependencies": {
+    "zod": "^3.23.8"
+  },
+  "peerDependenciesMeta": {
+    "zod": {
+      "optional": true
+    }
   }
 }
