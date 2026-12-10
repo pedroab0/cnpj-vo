@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-10
+
+### Changed
+- README: expanded installation guide comparing the npm package and the `npx` copy mode, with import/subpath tables, module table, all CLI commands and options, how existing files are handled, and typical workflows.
+- README: "zero-dependency" reworded to "zero-runtime-dependency" (`zod` is an optional peer dependency).
+
 ## [1.0.0] - 2026-12-09
 
 First public release.
@@ -15,3 +21,6 @@ First public release.
 - npm package with ESM/CJS builds, types and subpath exports: `cnpj-vo`, `cnpj-vo/utils`, `cnpj-vo/zod` (`zod` is an optional peer dependency).
 - shadcn-style CLI (`npx cnpj-vo`): `add`, `update`, `status [--check]`, `list`; modules `utils`, `core`, `zod` and optional `docs`; options `--dir`, `--force`, `--yes`, `--dry-run`, `--diff`, `--quiet`, `--lang`, `--help`, `--version`; interactive module picker; generated `index.ts` honoring `tsconfig` path aliases; English and Portuguese output.
 - Test suite for the Value Object and the CLI (including a manifest-sync guard).
+
+[1.0.1]: https://github.com/pedroab0/cnpj-vo/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/pedroab0/cnpj-vo/releases/tag/v1.0.0

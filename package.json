@@ -1,6 +1,6 @@
 {
   "name": "cnpj-vo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Pedro Barbosa",
   "license": "MIT",
   "description": "Brazilian CNPJ Value Object supporting numeric and alphanumeric formats.",
