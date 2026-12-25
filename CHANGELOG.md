@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - If you copied the code with the CLI, run `npx cnpj-vo update` to get this fix (it overwrites local edits to the copied files; use `npx cnpj-vo@latest update` if `npx` has an older version cached).
 - `update --diff` and `add --force --diff` now show the differences. They only listed the files as overwritten.
 - README and `AGENTS.md`: `notRequired` is the second parameter of `cnpjTransformSchema`, `cnpjTransformSchema(message, true)`, not an options object.
+- CLI: file paths are shown with `/` on Windows too.
 
 ## [1.0.1] - 2026-12-10
 
