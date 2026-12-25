@@ -35,7 +35,7 @@ function collectFiles(sourceDir, rel, t) {
   const abs = path.join(sourceDir, rel)
   if (!fs.existsSync(abs)) throw new CliError(t('err.sourceMissing', { path: abs }))
   if (!fs.statSync(abs).isDirectory()) return [rel]
-  return fs.readdirSync(abs).flatMap((child) => collectFiles(sourceDir, path.join(rel, child), t))
+  return fs.readdirSync(abs).flatMap((child) => collectFiles(sourceDir, `${rel}/${child}`, t))
 }
 
 /** Classifies each file of the modules as new / unchanged / modified. */
