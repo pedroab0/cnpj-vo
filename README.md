@@ -313,6 +313,7 @@ Unit tests are modularized to match implementation files:
 * `__tests__/factory/fromUnknown.test.ts` (Serialization rules)
 * `__tests__/factory/isCNPJ.test.ts` (Branded type guards)
 * `__tests__/factory/isValidCNPJ.test.ts` (Quick boolean checks)
+* `__tests__/checkDigits.test.ts` (Only 1 of the 100 possible check digit pairs is accepted)
 * `__tests__/schemas.test.ts` (Zod schemas and transformations)
 * `__tests__/utilities.test.ts` (Pure string utilities)
 
