@@ -29,4 +29,4 @@ For lightweight operations on raw strings without instantiating objects:
 
 ## 4. Zod and Form Integration
 Use `cnpjTransformSchema(message?, notRequired?)` from `./schemas` to validate and transform inputs directly into Value Objects inside Zod schema models:
-- Set `notRequired: true` to map empty/null/undefined inputs directly to `CNPJ.empty()` instead of failing validation.
+- Pass `true` as the second parameter (`notRequired`) to map empty/null/undefined inputs directly to `CNPJ.empty()` instead of failing validation.

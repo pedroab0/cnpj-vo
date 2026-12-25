@@ -165,10 +165,6 @@ async function addModules(requested, opts, ctx, io, extra = {}) {
     } else if (f.status === 'modified' && !force) {
       say(c.yellow(`  ~ ${f.rel} ${t('file.kept')}`))
       counts.kept++
-      if (opts.diff) {
-        const d = unifiedDiff(f.dest, f.src, f.rel)
-        say(d === null ? `    ${t('diff.missing')}` : d.replace(/^/gm, '    '))
-      }
     } else {
       if (!dry) {
         fs.mkdirSync(path.dirname(f.dest), { recursive: true })
@@ -177,6 +173,10 @@ async function addModules(requested, opts, ctx, io, extra = {}) {
       const note = f.status === 'modified' ? ` ${t('file.overwritten')}` : ''
       say(c.green(`  ${f.status === 'new' ? '✓' : '!'} ${f.rel}${note}`))
       counts.written++
+    }
+    if (opts.diff && f.status === 'modified') {
+      const d = unifiedDiff(f.dest, f.src, f.rel)
+      say(d === null ? `    ${t('diff.missing')}` : d.replace(/^/gm, '    '))
     }
   }
 

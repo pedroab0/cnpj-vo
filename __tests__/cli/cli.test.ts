@@ -120,6 +120,16 @@ describe('cnpj-vo CLI', () => {
       expect(diff.out).toContain('-// mine')
     })
 
+    it.each([['add', 'utils', '--force'], ['update']])('shows with --diff what "%s" would overwrite', async (...args) => {
+      const cwd = makeTmp()
+      await runCli(cwd, ['add', 'utils'])
+      fs.appendFileSync(path.join(cwd, DEST, 'utils/format.ts'), '// mine\n')
+      const diff = await runCli(cwd, [...args, '--diff'])
+      expect(diff.code).toBe(0)
+      expect(diff.out).toContain('-// mine')
+      expect(read(cwd, 'utils/format.ts')).toContain('// mine')
+    })
+
     it('overwrites modified files with --force --yes', async () => {
       const cwd = makeTmp()
       await runCli(cwd, ['add', 'utils'])
