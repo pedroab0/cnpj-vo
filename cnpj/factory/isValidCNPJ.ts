@@ -1,7 +1,7 @@
 /**
  * @fileoverview CNPJ Factory Function: isValidCNPJ
  *
- * Implements a lightweight, pure validation check for CNPJ string format
+ * Implements a lightweight, pure validation check for CNPJ format and check digits
  * (both numeric and alphanumeric) without instantiating a Value Object.
  *
  * @module domain/value-objects/cnpj/factory/isValidCNPJ

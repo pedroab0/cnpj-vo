@@ -7,7 +7,7 @@ import { format, isFormatted, maskInput, normalize } from "./utils";
  * Implements immutability, value equality, and self-validation using
  * factory functions and closures instead of classes.
 
- * Supports numeric (14 digits with DV) and alphanumeric (12 chars + 2 digits).
+ * Supports numeric (14 digits with DV) and alphanumeric (12 chars + 2 digits of DV).
  *
  * @example
  * import { CNPJ } from "@/domain/value-objects/cnpj"

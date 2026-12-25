@@ -32,7 +32,7 @@ This document outlines the architectural patterns, styling rules, and guidelines
 
 ### 1. Validation Logic
 - **Numeric CNPJ**: Standard modulo-11 checksum validation applies to the two check digits (DVs).
-- **Alphanumeric CNPJ**: Matches the pattern of 12 alphanumeric characters followed by 2 numeric digits (no DV formula exists yet).
+- **Alphanumeric CNPJ**: Matches the pattern of 12 alphanumeric characters followed by 2 numeric check digits (DVs), validated with the same modulo-11 checksum. Each character is worth its ASCII code minus 48 (`A` = 17 ... `Z` = 42), as defined by IN RFB 2.229/2024.
 - **All-Numeric Rule**: If an input contains only digits, it **must** undergo modulo-11 DV checksum validation. It must not bypass checksum validation by falling back to alphanumeric pattern rules.
 
 ### 2. Brand Symbols and Type Safety
