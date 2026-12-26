@@ -15,7 +15,7 @@ describe('CNPJ Schemas', () => {
       })
 
       it('should transform alphanumeric CNPJ to VO', () => {
-        const result = schema.safeParse('AB12C345D67890')
+        const result = schema.safeParse('AB12C345D67854')
 
         const { data, success } = result
 
@@ -23,17 +23,17 @@ describe('CNPJ Schemas', () => {
 
         if (success) {
           expect(CNPJ.is(data)).toBe(true)
-          expect(data.getValue()).toBe('AB12C345D67890')
-          expect(data.getFormatted()).toBe('AB.12C.345/D678-90')
+          expect(data.getValue()).toBe('AB12C345D67854')
+          expect(data.getFormatted()).toBe('AB.12C.345/D678-54')
           expect(data.getType()).toBe('alphanumeric')
           expect(data.isValid()).toBe(true)
           expect(data.isEmpty()).toBe(false)
-          expect(data.equals(CNPJ.create('AB12C345D67890'))).toBe(true)
+          expect(data.equals(CNPJ.create('AB12C345D67854'))).toBe(true)
         }
       })
 
       it('should transform formatted alphanumeric CNPJ to VO', () => {
-        const result = schema.safeParse('AB.12C.345/D678-90')
+        const result = schema.safeParse('AB.12C.345/D678-54')
 
         const { data, success } = result
 
@@ -41,12 +41,12 @@ describe('CNPJ Schemas', () => {
 
         if (success) {
           expect(CNPJ.is(data)).toBe(true)
-          expect(data.getValue()).toBe('AB12C345D67890')
-          expect(data.getFormatted()).toBe('AB.12C.345/D678-90')
+          expect(data.getValue()).toBe('AB12C345D67854')
+          expect(data.getFormatted()).toBe('AB.12C.345/D678-54')
           expect(data.getType()).toBe('alphanumeric')
           expect(data.isValid()).toBe(true)
           expect(data.isEmpty()).toBe(false)
-          expect(data.equals(CNPJ.create('AB12C345D67890'))).toBe(true)
+          expect(data.equals(CNPJ.create('AB12C345D67854'))).toBe(true)
         }
       })
 
@@ -69,7 +69,7 @@ describe('CNPJ Schemas', () => {
       })
 
       it('should normalize lowercase to uppercase in VO', () => {
-        const result = schema.safeParse('ab12c345d67890')
+        const result = schema.safeParse('ab12c345d67854')
 
         const { data, success } = result
 
@@ -77,12 +77,29 @@ describe('CNPJ Schemas', () => {
 
         if (success) {
           expect(CNPJ.is(data)).toBe(true)
-          expect(data.getValue()).toBe('AB12C345D67890')
-          expect(data.getFormatted()).toBe('AB.12C.345/D678-90')
+          expect(data.getValue()).toBe('AB12C345D67854')
+          expect(data.getFormatted()).toBe('AB.12C.345/D678-54')
           expect(data.getType()).toBe('alphanumeric')
           expect(data.isValid()).toBe(true)
           expect(data.isEmpty()).toBe(false)
-          expect(data.equals(CNPJ.create('AB12C345D67890'))).toBe(true)
+          expect(data.equals(CNPJ.create('AB12C345D67854'))).toBe(true)
+        }
+      })
+    })
+
+    describe('Alphanumeric check digits', () => {
+      it.each([
+        ['required', cnpjTransformSchema('CNPJ inválido')],
+        ['notRequired', cnpjTransformSchema('CNPJ inválido', true)]
+      ])('should verify them when the field is %s', (_, schema) => {
+        for (const input of ['12.ABC.345/01DE-35', '12ABC34501DE35', '12abc34501de35']) {
+          expect(schema.parse(input).getValue()).toBe('12ABC34501DE35')
+        }
+
+        for (const input of ['12.ABC.345/01DE-45', '12.ABC.345/01DE-36']) {
+          const result = schema.safeParse(input)
+          expect(result.success).toBe(false)
+          expect(result.error?.issues[0].message).toBe('CNPJ inválido')
         }
       })
     })

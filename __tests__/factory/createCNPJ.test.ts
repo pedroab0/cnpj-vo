@@ -27,30 +27,50 @@ describe('CNPJ Factory - CNPJ.create()', () => {
 
   describe('Alphanumeric CNPJ format validation', () => {
     it('should create valid alphanumeric CNPJ without mask', () => {
-      const cnpj = createCNPJ('AB12C345D67890')
+      const cnpj = createCNPJ('AB12C345D67854')
       expect(cnpj.isValid()).toBe(true)
       expect(cnpj.getType()).toBe('alphanumeric')
-      expect(cnpj.getValue()).toBe('AB12C345D67890')
+      expect(cnpj.getValue()).toBe('AB12C345D67854')
     })
 
     it('should create valid alphanumeric CNPJ with mask', () => {
-      const cnpj = createCNPJ('AB.12C.345/D678-90')
+      const cnpj = createCNPJ('AB.12C.345/D678-54')
       expect(cnpj.isValid()).toBe(true)
       expect(cnpj.getType()).toBe('alphanumeric')
-      expect(cnpj.getValue()).toBe('AB12C345D67890')
+      expect(cnpj.getValue()).toBe('AB12C345D67854')
     })
 
     it('should handle lowercase alphanumeric input and normalize to uppercase', () => {
-      const cnpj = createCNPJ('ab12c345d67890')
+      const cnpj = createCNPJ('ab12c345d67854')
       expect(cnpj.isValid()).toBe(true)
       expect(cnpj.getType()).toBe('alphanumeric')
-      expect(cnpj.getValue()).toBe('AB12C345D67890')
+      expect(cnpj.getValue()).toBe('AB12C345D67854')
     })
 
     it('should reject alphanumeric CNPJ with letters in the last two positions', () => {
       const cnpj = createCNPJ('AB12C345D678XY')
       expect(cnpj.isValid()).toBe(false)
       expect(cnpj.getType()).toBe('invalid')
+    })
+
+    it.each(['12.ABC.345/01DE-35', '12ABC34501DE35', '12abc34501de35'])(
+      'should accept the official Receita Federal example: %s',
+      (input) => {
+        const cnpj = createCNPJ(input)
+        expect(cnpj.isValid()).toBe(true)
+        expect(cnpj.getType()).toBe('alphanumeric')
+        expect(cnpj.getValue()).toBe('12ABC34501DE35')
+      }
+    )
+
+    it.each([
+      ['first', '12ABC34501DE45'],
+      ['second', '12ABC34501DE36']
+    ])('should reject alphanumeric CNPJ if the %s DV is incorrect', (_, input) => {
+      const cnpj = createCNPJ(input)
+      expect(cnpj.isValid()).toBe(false)
+      expect(cnpj.getType()).toBe('invalid')
+      expect(cnpj.getFormatted()).toBe('')
     })
   })
 
@@ -105,8 +125,8 @@ describe('CNPJ Factory - CNPJ.create()', () => {
     })
 
     it('should format alphanumeric CNPJ with mask', () => {
-      const cnpj = createCNPJ('AB12C345D67890')
-      expect(cnpj.getFormatted()).toBe('AB.12C.345/D678-90')
+      const cnpj = createCNPJ('AB12C345D67854')
+      expect(cnpj.getFormatted()).toBe('AB.12C.345/D678-54')
     })
 
     it('should return empty string for invalid CNPJ', () => {

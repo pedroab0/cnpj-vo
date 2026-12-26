@@ -19,7 +19,7 @@ import { validateAlphanumericPattern } from './helpers/validateAlphanumeric'
  * Creates a CNPJ Value Object with validation and normalization
  * 
  * Automatically detects numeric (14 digits with DV) or alphanumeric
- * (12 alphanumeric + 2 digits) format based on input.
+ * (12 alphanumeric + 2 digits of DV) format based on input.
  * 
  * @param input - Raw CNPJ string (formatted or unformatted)
  * @return Immutable CNPJ object with validation state

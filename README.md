@@ -160,11 +160,11 @@ Below are the results of executing 500,000 iterations per scenario on a standard
 
 | Benchmark Scenario | Execution Time (500k runs) | Operations / Second |
 | :--- | :--- | :--- |
-| **`CNPJ.isValid()` (Numeric)** | ~406 ms | **~1,229,000 ops/sec** |
-| **`CNPJ.isValid()` (Alphanumeric)** | ~114 ms | **~4,374,000 ops/sec** |
-| **`CNPJ.create()` (Numeric VO)** | ~419 ms | **~1,192,000 ops/sec** |
-| **`CNPJ.create()` (Alphanumeric VO)** | ~130 ms | **~3,842,000 ops/sec** |
-| **`Zod Schema + Transform`** | ~1363 ms | **~366,000 ops/sec** |
+| **`CNPJ.isValid()` (Numeric)** | ~222 ms | **~2,251,000 ops/sec** |
+| **`CNPJ.isValid()` (Alphanumeric)** | ~222 ms | **~2,250,000 ops/sec** |
+| **`CNPJ.create()` (Numeric VO)** | ~244 ms | **~2,053,000 ops/sec** |
+| **`CNPJ.create()` (Alphanumeric VO)** | ~241 ms | **~2,077,000 ops/sec** |
+| **`Zod Schema + Transform`** | ~780 ms | **~641,000 ops/sec** |
 
 To run the benchmark suite locally:
 ```bash
@@ -189,10 +189,10 @@ console.log(numericCnpj.getType())     // 'numeric'
 console.log(numericCnpj.getValue())    // '11222333000181'
 
 // 2. Instantiating a valid alphanumeric CNPJ
-const alphaCnpj = CNPJ.create('AB.12C.345/D678-90')
+const alphaCnpj = CNPJ.create('12.ABC.345/01DE-35')
 console.log(alphaCnpj.isValid())        // true
 console.log(alphaCnpj.getType())        // 'alphanumeric'
-console.log(alphaCnpj.getFormatted())   // 'AB.12C.345/D678-90'
+console.log(alphaCnpj.getFormatted())   // '12.ABC.345/01DE-35'
 
 // 3. Deserializing from unknown inputs (localStorage, API JSON payload, etc)
 const fromStorage = CNPJ.fromUnknown(localStorage.getItem('saved_cnpj'))
@@ -225,7 +225,7 @@ export function CNPJInputField() {
       type="text" 
       value={inputValue} 
       onChange={handleChange} 
-      placeholder="00.000.000/0001-00 or AB.12C.345/D678-90"
+      placeholder="00.000.000/0001-00 or 12.ABC.345/01DE-35"
     />
   )
 }
@@ -313,6 +313,7 @@ Unit tests are modularized to match implementation files:
 * `__tests__/factory/fromUnknown.test.ts` (Serialization rules)
 * `__tests__/factory/isCNPJ.test.ts` (Branded type guards)
 * `__tests__/factory/isValidCNPJ.test.ts` (Quick boolean checks)
+* `__tests__/checkDigits.test.ts` (Only 1 of the 100 possible check digit pairs is accepted)
 * `__tests__/schemas.test.ts` (Zod schemas and transformations)
 * `__tests__/utilities.test.ts` (Pure string utilities)
 
@@ -322,6 +323,8 @@ Unit tests are modularized to match implementation files:
 
 * **My Numeric CNPJ is failing validation, but it has 14 digits!**
   * Check the mod-11 DVs (last 2 digits). An all-numeric input *must* satisfy Receita Federal's checksum logic. It will not fall back to alphanumeric format rules.
+* **My Alphanumeric CNPJ is failing validation, but it has the right format!**
+  * Its last 2 digits are mod-11 DVs too. Each character is worth its ASCII code minus 48 (`A` = 17 ... `Z` = 42), as defined by IN RFB 2.229/2024. Official example: `12.ABC.345/01DE-35`.
 * **Why did `.getFormatted()` return an empty string `""`?**
   * Formatting operations only apply to **valid** CNPJs. If the CNPJ is invalid, it returns `""` to prevent invalid formatted data leaks in UI grids.
 * **My bundler fails when copying files directly!**

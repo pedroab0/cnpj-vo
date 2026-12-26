@@ -4,7 +4,7 @@ import { cnpjTransformSchema } from '../cnpj/schemas'
 
 const RUNS = 500000
 const validNumeric = '11.222.333/0001-81'
-const validAlphanumeric = 'AB.12C.345/D678-90'
+const validAlphanumeric = '12.ABC.345/01DE-35'
 
 console.log('🚀 Running CNPJ Value Object Performance Benchmarks...')
 console.log(`Iterations per test: ${RUNS.toLocaleString()}\n`)

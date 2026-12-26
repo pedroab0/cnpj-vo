@@ -58,7 +58,8 @@
   ],
   "scripts": {
     "build": "tsup",
-    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
     "test": "jest",
     "benchmark": "ts-node benchmarks/index.ts"
   },

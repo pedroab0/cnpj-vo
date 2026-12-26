@@ -22,7 +22,7 @@ The `CNPJ` Value Object exposes the following readonly properties and methods:
 
 ## 3. Quick Utilities
 For lightweight operations on raw strings without instantiating objects:
-- `CNPJ.isValid(rawString)`: Validates format (with/without mask).
+- `CNPJ.isValid(rawString)`: Validates format (with/without mask) and check digits, for both numeric and alphanumeric CNPJs.
 - `CNPJ.format(rawString)`: Masks raw alphanumeric or numeric inputs.
 - `CNPJ.normalize(rawString)`: Removes formatting and normalizes letter cases.
 - `CNPJ.maskInput(rawString)`: Applies mask progressively for input fields.
