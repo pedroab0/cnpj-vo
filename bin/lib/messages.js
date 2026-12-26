@@ -18,7 +18,7 @@ Options:
   --force        Overwrite files that differ from the package (asks to confirm in a terminal)
   --yes, -y      Skip the --force confirmation
   --dry-run      Show what would happen without touching the disk
-  --diff         Like --dry-run, plus a diff for locally modified files
+  --diff         Like --dry-run, plus a diff of each file that differs
   --check        With "status": exit with code 1 when installed files diverge
   --quiet, -q    Only print errors
   --lang <en|pt> Output language (default: from LANG)
@@ -86,7 +86,7 @@ Opções:
   --force        Sobrescreve arquivos diferentes do pacote (pede confirmação no terminal)
   --yes, -y      Pula a confirmação do --force
   --dry-run      Mostra o que aconteceria sem alterar o disco
-  --diff         Como --dry-run, e mostra o diff dos arquivos modificados localmente
+  --diff         Como --dry-run, e mostra o diff de cada arquivo diferente
   --check        Com "status": sai com código 1 se os arquivos instalados divergirem
   --quiet, -q    Imprime apenas erros
   --lang <en|pt> Idioma da saída (padrão: conforme LANG)

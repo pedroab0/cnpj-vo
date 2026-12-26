@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Fixed
 - Alphanumeric CNPJs now have their check digits verified, with the mod-11 rule of IN RFB 2.229/2024 (each character is worth its ASCII code minus 48). Before, only the format was checked, so **alphanumeric CNPJs with wrong check digits, accepted until now, are now invalid** in `CNPJ.create`, `CNPJ.fromUnknown`, `CNPJ.isValid` and `cnpjTransformSchema`. Numeric CNPJs are not affected.
 - If you copied the code with the CLI, run `npx cnpj-vo update` to get this fix (it overwrites local edits to the copied files; use `npx cnpj-vo@latest update` if `npx` has an older version cached).
+- `update --diff` and `add --force --diff` now show the differences. They only listed the files as overwritten.
+- README and `AGENTS.md`: `notRequired` is the second parameter of `cnpjTransformSchema`, `cnpjTransformSchema(message, true)`, not an options object.
 - CLI: file paths are shown with `/` on Windows too.
 
 ## [1.0.1] - 2026-12-10

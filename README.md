@@ -80,7 +80,7 @@ Dependencies are installed automatically (`add zod` also adds `core` and `utils`
 | `--force` | Overwrite files that differ from the package. Asks for confirmation in a terminal. |
 | `--yes`, `-y` | Skip the `--force` confirmation (also the default in non-interactive runs such as CI). |
 | `--dry-run` | Show what would happen without touching the disk. |
-| `--diff` | Like `--dry-run`, plus a diff of files you modified locally. |
+| `--diff` | Like `--dry-run`, plus a diff of each file that differs from the package. |
 | `--quiet`, `-q` | Print only errors. |
 | `--lang <en\|pt>` | Output language (default: from `LANG`). |
 | `--help`, `-h` / `--version`, `-v` | Help / version. |
@@ -105,6 +105,7 @@ npx cnpj-vo add core                    # install the VO
 npx cnpj-vo add zod                     # later, add the Zod schema (it prints the install command if zod is missing)
 npx cnpj-vo status                      # which modules/files diverge from the package?
 npx cnpj-vo add core --diff             # see exactly how your edits differ
+npx cnpj-vo update --diff               # see what an update would change
 npx cnpj-vo update --yes                # pull the latest version of the installed modules
 npx cnpj-vo status --check              # CI: fail when installed files diverge
 ```
@@ -284,11 +285,11 @@ console.log(parsed.cnpj.getFormatted()) // '11.222.333/0001-81'
 ```
 
 #### Handling Optional / Not-Required Fields
-Use the `notRequired` parameter to permit empty strings, `null`, or `undefined` values. Instead of throwing a validation error, they will be transformed into an empty CNPJ Value Object (`CNPJ.empty()`):
+Pass `true` as the second parameter (`notRequired`) to permit empty strings, `null`, or `undefined` values. Instead of throwing a validation error, they will be transformed into an empty CNPJ Value Object (`CNPJ.empty()`):
 
 ```typescript
 const optionalSchema = z.object({
-  cnpj: cnpjTransformSchema('Invalid CNPJ', { notRequired: true })
+  cnpj: cnpjTransformSchema('Invalid CNPJ', true)
 })
 
 const parsedEmpty = optionalSchema.parse({ cnpj: '' })
