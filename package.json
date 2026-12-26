@@ -48,7 +48,7 @@
     }
   },
   "bin": {
-    "cnpj-vo": "./bin/cli.js"
+    "cnpj-vo": "bin/cli.js"
   },
   "files": [
     "dist",
